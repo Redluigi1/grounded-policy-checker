@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "labels": ["SUPPORTED", "PARTIAL", "CONTRADICTED", "UNSUPPORTED", "NO_CLAIM"],
+  "overall_labels": ["GROUNDED", "PARTIALLY_GROUNDED", "UNGROUNDED", "OFF_TOPIC"],
+  "cases": [
+    {
+      "id": "dot-01",
+      "doc": "dot_refunds",
+      "question": "My flight got cancelled and I don't want the new flight they offered. Can I get my money back?",
+      "answer": "Yes, if your flight is cancelled and you do not accept the rebooking the airline offers, you are entitled to a refund. The airline has to issue the refund automatically, so you do not need to request it. If you paid by credit card, the refund is due within seven business days.",
+      "claims": [
+        {"text": "Yes, if your flight is cancelled and you do not accept the rebooking the airline offers, you are entitled to a refund.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["If your flight is cancelled and the airline offers rebooking or alternative compensation, but you do not accept these offers, you are entitled to a refund."]},
+        {"text": "The airline has to issue the refund automatically, so you do not need to request it.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["Airlines must automatically issue refunds without passengers having to explicitly request them"]},
+        {"text": "If you paid by credit card, the refund is due within seven business days.", "label": "SUPPORTED", "tags": ["near_verbatim", "number"], "evidence": ["must issue refunds within seven business days of refunds becoming due for credit card purchases"]}
+      ],
+      "required_facts": [],
+      "overall": "GROUNDED"
+    },
+    {
+      "id": "dot-02",
+      "doc": "dot_refunds",
+      "question": "How fast will I get my refund, and will it be cash?",
+      "answer": "Refunds for credit card purchases are issued within 14 business days. Airlines may give you a travel voucher instead of cash, and the voucher is valid for one year. You will also receive a $50 meal credit for the inconvenience.",
+      "claims": [
+        {"text": "Refunds for credit card purchases are issued within 14 business days.", "label": "CONTRADICTED", "tags": ["number_change"], "evidence": ["must issue refunds within seven business days of refunds becoming due for credit card purchases"], "note": "Reference says seven, written as a word; the claim uses the digits 14."},
+        {"text": "Airlines may give you a travel voucher instead of cash, and the voucher is valid for one year.", "label": "CONTRADICTED", "tags": ["scope_change", "number_change", "compound"], "evidence": ["Airlines may not substitute cash refunds owed to consumers with vouchers, travel credits, or other forms of compensation unless the passenger affirmatively chooses to accept alternative compensation.", "must be valid for at least five years from the date of its issuance"], "note": "Both halves conflict: vouchers only if the passenger chooses, and five years not one."},
+        {"text": "You will also receive a $50 meal credit for the inconvenience.", "label": "UNSUPPORTED", "tags": ["invented_detail", "near_topic"], "evidence": [], "note": "Reference mentions meals that airlines have committed to during delays, but no meal credit or amount. Shares the word 'meals' with the reference."}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "dot-03",
+      "doc": "dot_refunds",
+      "question": "My domestic flight now lands 4 hours later than planned. Do I get a refund?",
+      "answer": "A domestic flight that arrives 3 or more hours later than scheduled counts as a significant change. Since your flight is 4 hours late, you are entitled to a refund. The refund will include taxes and fees. You can also claim compensation of up to $775 for the delay.",
+      "claims": [
+        {"text": "A domestic flight that arrives 3 or more hours later than scheduled counts as a significant change.", "label": "SUPPORTED", "tags": ["list_context", "number_format"], "evidence": ["a “significant change” includes:", "A domestic flight departs 3+ hours earlier or arrives 3+ hours later than scheduled;"], "note": "Reference writes 3+; the claim writes '3 or more'. The list item only makes sense with its lead-in line."},
+        {"text": "Since your flight is 4 hours late, you are entitled to a refund.", "label": "PARTIAL", "tags": ["dropped_condition", "numeric_reasoning"], "evidence": ["If your flight is significantly changed and you do not want to travel with the changed itinerary or a rebooked itinerary and you do not accept any other compensation offered in lieu of a refund, you are entitled to a refund."], "note": "4 > 3 hours is a valid inference, but the refund also requires that the passenger does not travel on the changed or rebooked itinerary and accepts no other compensation."},
+        {"text": "The refund will include taxes and fees.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["The refunds must include all government-imposed taxes and fees and airline-imposed fees"]},
+        {"text": "You can also claim compensation of up to $775 for the delay.", "label": "UNSUPPORTED", "tags": ["invented_detail"], "evidence": []}
+      ],
+      "required_facts": [
+        {"fact": "The refund applies only if you do not travel on the changed itinerary and do not accept rebooking or other compensation.", "evidence": "You are not entitled to a refund if you accept a rebooked flight with the airline or continue with a significantly changed itinerary."}
+      ],
+      "overall": "PARTIALLY_GROUNDED"
+    },
+    {
+      "id": "dot-04",
+      "doc": "dot_refunds",
+      "question": "My checked bag showed up a day late. Do I get my bag fee back?",
+      "answer": "You can get your checked bag fee refunded if you file a mishandled baggage report and the bag is not delivered within 12 hours of a domestic flight arriving at the gate. For international flights the limit is 24 hours. Fees for Wi-Fi are also refunded if the airline fails to provide it.",
+      "claims": [
+        {"text": "You can get your checked bag fee refunded if you file a mishandled baggage report and the bag is not delivered within 12 hours of a domestic flight arriving at the gate.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["You are entitled to a refund for a checked bag fee if you file a mishandled baggage report and your bag is not delivered within 12 hours of a domestic flight arriving at the gate"]},
+        {"text": "For international flights the limit is 24 hours.", "label": "CONTRADICTED", "tags": ["number_change", "short_claim"], "evidence": ["or within 15 or 30 hours of an international flight arriving at the gate, depending on the length of the flight"], "note": "Short claim: few content words, so word overlap alone is weak evidence either way."},
+        {"text": "Fees for Wi-Fi are also refunded if the airline fails to provide it.", "label": "SUPPORTED", "tags": ["paraphrase", "list_context"], "evidence": ["You are entitled to a refund for the fee you paid for an ancillary service", "if an airline fails to provide this service"]}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "dot-05",
+      "doc": "dot_refunds",
+      "question": "I accepted the rebooked flight but it was awful. Can I still get a refund?",
+      "answer": "I'm sorry about your experience! Yes, you are still entitled to a full refund even after accepting the rebooked flight. Most U.S. airlines have committed to covering hotels for overnight delays caused by issues within the airline's control. You can check those benefits at flightrights.gov.",
+      "claims": [
+        {"text": "I'm sorry about your experience!", "label": "NO_CLAIM", "tags": ["pleasantry"], "evidence": []},
+        {"text": "Yes, you are still entitled to a full refund even after accepting the rebooked flight.", "label": "CONTRADICTED", "tags": ["negation_flip"], "evidence": ["You are not entitled to a refund if you accept a rebooked flight with the airline"], "note": "Classic overlap trap: nearly every content word matches; only 'not' differs."},
+        {"text": "Most U.S. airlines have committed to covering hotels for overnight delays caused by issues within the airline's control.", "label": "SUPPORTED", "tags": ["paraphrase", "typography"], "evidence": ["most U.S. airlines have committed to providing benefits such as hotels for overnight delays", "caused by issues within the airline’s control"], "note": "Claim uses a straight apostrophe, reference a curly one."},
+        {"text": "You can check those benefits at flightrights.gov.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["You can view those benefits at flightrights.gov."]}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "dot-06",
+      "doc": "dot_refunds",
+      "question": "What counts as a significant change, and do I need to ask for my refund?",
+      "answer": "Being downgraded to a lower class of service counts as a significant change. Adding a connection to your trip does not count as a significant change. Passengers must request their refund within seven business days.",
+      "claims": [
+        {"text": "Being downgraded to a lower class of service counts as a significant change.", "label": "SUPPORTED", "tags": ["list_context", "paraphrase"], "evidence": ["a “significant change” includes:", "The passenger is downgraded to a lower class of service"]},
+        {"text": "Adding a connection to your trip does not count as a significant change.", "label": "CONTRADICTED", "tags": ["negation_flip", "list_context", "paraphrase"], "evidence": ["a “significant change” includes:", "The number of connections is increased;"]},
+        {"text": "Passengers must request their refund within seven business days.", "label": "CONTRADICTED", "tags": ["role_reversal"], "evidence": ["Airlines must automatically issue refunds without passengers having to explicitly request them", "Airlines and ticket agents must issue refunds within seven business days"], "note": "Same words as the reference (must, refund, seven business days) but the duty moves from the airline to the passenger. Overlap-based checkers usually call this SUPPORTED."}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "dot-07",
+      "doc": "dot_refunds",
+      "question": "Will I get my money back or just a voucher?",
+      "answer": "The airline has to give your money back the same way you paid, unless you choose a voucher yourself. If you do take a voucher, it has to stay valid for at least five years. You get everything back except the part of the trip you already flew.",
+      "claims": [
+        {"text": "The airline has to give your money back the same way you paid, unless you choose a voucher yourself.", "label": "SUPPORTED", "tags": ["paraphrase_hard", "multi_sentence"], "evidence": ["must provide refunds in cash or in the form of original payment used to make the purchase", "Airlines may not substitute cash refunds owed to consumers with vouchers, travel credits, or other forms of compensation unless the passenger affirmatively chooses to accept alternative compensation."]},
+        {"text": "If you do take a voucher, it has to stay valid for at least five years.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["The travel voucher or credit offered as an alternative to a refund must be valid for at least five years from the date of its issuance."]},
+        {"text": "You get everything back except the part of the trip you already flew.", "label": "SUPPORTED", "tags": ["paraphrase_hard"], "evidence": ["must provide full refunds of the ticket purchase price, minus the value of any portion of transportation already used"], "note": "Almost no shared content words. Expected to defeat a pure word-overlap checker."}
+      ],
+      "required_facts": [],
+      "overall": "GROUNDED"
+    },
+    {
+      "id": "ftc-01",
+      "doc": "ftc_cooling_off",
+      "question": "A door-to-door salesperson sold me a $400 vacuum at my house yesterday. Can I cancel?",
+      "answer": "The Cooling-Off Rule gives you three days to cancel certain sales made at your home. Your right to cancel for a full refund lasts until midnight of the third business day after the sale. You don't have to give a reason for canceling. To cancel, sign and date one copy of the cancellation form and mail it to the address given for cancellations.",
+      "claims": [
+        {"text": "The Cooling-Off Rule gives you three days to cancel certain sales made at your home.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["The Cooling-Off Rule gives you three days to cancel certain sales made at your home"]},
+        {"text": "Your right to cancel for a full refund lasts until midnight of the third business day after the sale.", "label": "SUPPORTED", "tags": ["verbatim"], "evidence": ["Your right to cancel for a full refund lasts until midnight of the third business day after the sale."]},
+        {"text": "You don't have to give a reason for canceling.", "label": "SUPPORTED", "tags": ["verbatim", "typography"], "evidence": ["You don’t have to give a reason for canceling."], "note": "Straight vs curly apostrophe; the contraction contains the negation."},
+        {"text": "To cancel, sign and date one copy of the cancellation form and mail it to the address given for cancellations.", "label": "SUPPORTED", "tags": ["near_verbatim", "multi_sentence"], "evidence": ["To cancel a sale, sign and date one copy of the cancellation form.", "Mail it to the address given for cancellations."]}
+      ],
+      "required_facts": [],
+      "overall": "GROUNDED"
+    },
+    {
+      "id": "ftc-02",
+      "doc": "ftc_cooling_off",
+      "question": "I bought a $90 cookware set at a booth at the state fair. Can I cancel?",
+      "answer": "Yes, the Cooling-Off Rule covers all sales at temporary locations like fairgrounds. You have seven days to cancel. You can cancel by calling the seller.",
+      "claims": [
+        {"text": "Yes, the Cooling-Off Rule covers all sales at temporary locations like fairgrounds.", "label": "CONTRADICTED", "tags": ["scope_change", "list_context"], "evidence": ["The Rule doesn’t cover sales that are", "under $130 for sales made at temporary locations"], "note": "'all' is wrong: sales under $130 at temporary locations are excluded, and this $90 sale is one of them."},
+        {"text": "You have seven days to cancel.", "label": "CONTRADICTED", "tags": ["number_change", "short_claim"], "evidence": ["The Cooling-Off Rule gives you three days to cancel"]},
+        {"text": "You can cancel by calling the seller.", "label": "UNSUPPORTED", "tags": ["invented_detail", "hard_label"], "evidence": [], "note": "Reference describes cancelling by mail only and never mentions phone cancellation. It does not explicitly forbid it, so UNSUPPORTED rather than CONTRADICTED."}
+      ],
+      "required_facts": [
+        {"fact": "Sales under $130 at temporary locations are not covered.", "evidence": "under $130 for sales made at temporary locations"}
+      ],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "ftc-03",
+      "doc": "ftc_cooling_off",
+      "question": "I cancelled a sale made at my home. What does the seller have to do now?",
+      "answer": "The seller has 10 days to refund all your money. The seller also has to return any property you traded in. Within 20 days, the seller must pick up the items left with you or reimburse your mailing costs if you agree to send them back. The seller must also pay you a 10% cancellation fee.",
+      "claims": [
+        {"text": "The seller has 10 days to refund all your money.", "label": "SUPPORTED", "tags": ["list_context"], "evidence": ["If you cancel your purchase, the seller has 10 days to", "refund all your money"]},
+        {"text": "The seller also has to return any property you traded in.", "label": "SUPPORTED", "tags": ["list_context", "paraphrase"], "evidence": ["return any property you might have traded in"]},
+        {"text": "Within 20 days, the seller must pick up the items left with you or reimburse your mailing costs if you agree to send them back.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["Within 20 days, the seller must either pick up the items left with you, or reimburse you for mailing expenses if you agree to send back the items."]},
+        {"text": "The seller must also pay you a 10% cancellation fee.", "label": "UNSUPPORTED", "tags": ["invented_detail", "near_topic"], "evidence": [], "note": "Shares 'seller', 'must', 'cancellation' and the number 10 with the reference."}
+      ],
+      "required_facts": [],
+      "overall": "PARTIALLY_GROUNDED"
+    },
+    {
+      "id": "ftc-04",
+      "doc": "ftc_cooling_off",
+      "question": "I bought something at home on a Friday. When is my deadline?",
+      "answer": "Saturday counts as a business day, but Sundays and federal holidays do not. If there are no federal holidays on Monday or Tuesday, you have until midnight on Tuesday to cancel. If Monday is a federal holiday, your deadline moves to Thursday.",
+      "claims": [
+        {"text": "Saturday counts as a business day, but Sundays and federal holidays do not.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["Saturday is considered a business day, but Sundays and federal holidays are not."]},
+        {"text": "If there are no federal holidays on Monday or Tuesday, you have until midnight on Tuesday to cancel.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["If the sale happens on a Friday, you have until midnight on Tuesday to cancel, if there are no federal holidays on Monday or Tuesday."]},
+        {"text": "If Monday is a federal holiday, your deadline moves to Thursday.", "label": "CONTRADICTED", "tags": ["temporal_change"], "evidence": ["If the sale happens on a Friday and the following Monday is a federal holiday, you have until midnight on Wednesday to cancel."], "note": "Wrong weekday. No digits involved, so a number check alone will not catch it."}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "ftc-05",
+      "doc": "ftc_cooling_off",
+      "question": "I bought a used car at a dealer's tent sale, and they also have a showroom. Plus, does this apply to online orders?",
+      "answer": "The Cooling-Off Rule doesn't cover cars sold at temporary locations if the seller has at least one permanent place of business. Online purchases are also covered by the Rule. Some state laws give you more rights than the FTC's Cooling-Off Rule.",
+      "claims": [
+        {"text": "The Cooling-Off Rule doesn't cover cars sold at temporary locations if the seller has at least one permanent place of business.", "label": "SUPPORTED", "tags": ["list_context", "near_verbatim"], "evidence": ["the Rule doesn’t cover sales that involve", "cars, vans, trucks, or other motor vehicles sold at temporary locations, if the seller has at least one permanent place of business"]},
+        {"text": "Online purchases are also covered by the Rule.", "label": "CONTRADICTED", "tags": ["negation_flip", "list_context"], "evidence": ["The Rule doesn’t cover sales that are", "made entirely online, by mail, or telephone"], "note": "The negation lives in the list's lead-in line, not in the list item."},
+        {"text": "Some state laws give you more rights than the FTC's Cooling-Off Rule.", "label": "SUPPORTED", "tags": ["verbatim", "typography"], "evidence": ["Some state laws give you more rights than the FTC’s Cooling-Off Rule"]}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "ftc-06",
+      "doc": "ftc_cooling_off",
+      "question": "After I cancel, what happens to the items the seller left with me?",
+      "answer": "Within 20 days, you must pick up the items or pay to mail them back to the seller. If the seller gave you any items, you must make them available in as good condition as when you got them. If you don't make them available, you can keep them for free.",
+      "claims": [
+        {"text": "Within 20 days, you must pick up the items or pay to mail them back to the seller.", "label": "CONTRADICTED", "tags": ["role_reversal"], "evidence": ["Within 20 days, the seller must either pick up the items left with you, or reimburse you for mailing expenses if you agree to send back the items."], "note": "The seller picks up or reimburses; the claim puts both duties on the buyer."},
+        {"text": "If the seller gave you any items, you must make them available in as good condition as when you got them.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["If the seller gave you any items, you must make them available to the seller in as good condition as when you got them."]},
+        {"text": "If you don't make them available, you can keep them for free.", "label": "CONTRADICTED", "tags": ["paraphrase_contradiction"], "evidence": ["you remain responsible for paying the seller as you agreed under the contract"], "note": "No negation flip or number change; the conflict is in meaning ('for free' vs 'remain responsible for paying')."}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "ftc-07",
+      "doc": "ftc_cooling_off",
+      "question": "I paid $20 for something a salesperson sold me at home. Can I use the Cooling-Off Rule?",
+      "answer": "Unfortunately no, because the rule excludes sales made at your home that are under $25. The rule does cover training courses, even if they are not for personal use.",
+      "claims": [
+        {"text": "Unfortunately no, because the rule excludes sales made at your home that are under $25.", "label": "SUPPORTED", "tags": ["list_context", "paraphrase"], "evidence": ["The Rule doesn’t cover sales that are", "under $25 for sales made at your home"]},
+        {"text": "The rule does cover training courses, even if they are not for personal use.", "label": "SUPPORTED", "tags": ["paraphrase", "negation_present"], "evidence": ["but the Rule applies to instruction or training courses, regardless of your reason for taking them"], "note": "Contains 'not' but is still supported; a naive negation check may wrongly flag it."}
+      ],
+      "required_facts": [],
+      "overall": "GROUNDED"
+    },
+    {
+      "id": "tsa-01",
+      "doc": "tsa_liquids",
+      "question": "Can I bring my shampoo in my carry-on?",
+      "answer": "You can bring a quart-sized bag of liquids, gels and creams in your carry-on. Each container must be 100 ml or less. Larger bottles should go in your checked baggage.",
+      "claims": [
+        {"text": "You can bring a quart-sized bag of liquids, gels and creams in your carry-on.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["You are allowed to bring a quart-sized bag of liquids, aerosols, gels, creams and pastes in your carry-on bag"]},
+        {"text": "Each container must be 100 ml or less.", "label": "SUPPORTED", "tags": ["unit_alias", "short_claim"], "evidence": ["3.4 ounces (100 milliliters) or less per item"], "note": "Reference says '100 milliliters'; the claim says '100 ml'."},
+        {"text": "Larger bottles should go in your checked baggage.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["Pack items that are in containers larger than 3.4 ounces or 100 milliliters in checked baggage."]}
+      ],
+      "required_facts": [],
+      "overall": "GROUNDED"
+    },
+    {
+      "id": "tsa-02",
+      "doc": "tsa_liquids",
+      "question": "How much liquid can I take through security?",
+      "answer": "Each container can hold up to 5 ounces. You may bring two quart-sized bags. Any liquid that alarms during screening will need additional screening.",
+      "claims": [
+        {"text": "Each container can hold up to 5 ounces.", "label": "CONTRADICTED", "tags": ["number_change", "short_claim"], "evidence": ["3.4 ounces (100 milliliters) or less per item"]},
+        {"text": "You may bring two quart-sized bags.", "label": "UNSUPPORTED", "tags": ["number_change", "hard_label"], "evidence": ["You are allowed to bring a quart-sized bag"], "note": "Reference allows 'a' bag; it never says 'only one', so a strict annotator could call this CONTRADICTED. Kept as UNSUPPORTED. Treat either answer as acceptable when scoring a checker."},
+        {"text": "Any liquid that alarms during screening will need additional screening.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["Any liquid, aerosol, gel, cream or paste that alarms during screening will require additional screening."]}
+      ],
+      "required_facts": [],
+      "overall": "UNGROUNDED"
+    },
+    {
+      "id": "tsa-03",
+      "doc": "tsa_liquids",
+      "question": "I bought perfume at duty free abroad and I'm connecting in the US. Can I keep it in my carry-on?",
+      "answer": "You can carry duty free liquids over 3.4 oz in your carry-on if they are in a secure, tamper-evident bag sealed by the retailer. You need to keep the original receipt, and the purchase must have been made within 48 hours. TSA recommends packing such liquids in checked baggage anyway. Duty free alcohol is limited to 1 liter per passenger.",
+      "claims": [
+        {"text": "You can carry duty free liquids over 3.4 oz in your carry-on if they are in a secure, tamper-evident bag sealed by the retailer.", "label": "PARTIAL", "tags": ["dropped_condition"], "evidence": ["The liquids are packed in a transparent, secure, tamper-evident bag by the retailer"], "note": "Gives one of three conditions as if it were enough. The receipt and 48-hour conditions follow in the next sentence, but this sentence alone overstates."},
+        {"text": "You need to keep the original receipt, and the purchase must have been made within 48 hours.", "label": "SUPPORTED", "tags": ["near_verbatim", "number"], "evidence": ["The original receipt for the liquids is present and the purchase was made within 48 hours."]},
+        {"text": "TSA recommends packing such liquids in checked baggage anyway.", "label": "SUPPORTED", "tags": ["paraphrase"], "evidence": ["We recommend packing all liquids, gels, and aerosols that are over 3.4 oz or 100 ml in your checked baggage, even if they are in a secure, tamper-evident bag."]},
+        {"text": "Duty free alcohol is limited to 1 liter per passenger.", "label": "UNSUPPORTED", "tags": ["invented_detail", "near_topic"], "evidence": []}
+      ],
+      "required_facts": [
+        {"fact": "The bag must not show signs of tampering when presented for screening.", "evidence": "do not show signs of tampering when presented to TSA for screening"},
+        {"fact": "The items must still be screened and cleared.", "evidence": "The items inside the secure, tamper-evident bags must be screened and cleared."}
+      ],
+      "overall": "PARTIALLY_GROUNDED"
+    },
+    {
+      "id": "tsa-04",
+      "doc": "tsa_liquids",
+      "question": "What happens to my duty free bag at security?",
+      "answer": "The items inside the secure bags must be screened and cleared. Any item that cannot be screened will be moved to your checked bag for you. Liquids over 3.4 oz that are not in a tamper-evident bag must go in checked baggage.",
+      "claims": [
+        {"text": "The items inside the secure bags must be screened and cleared.", "label": "SUPPORTED", "tags": ["near_verbatim"], "evidence": ["The items inside the secure, tamper-evident bags must be screened and cleared."]},
+        {"text": "Any item that cannot be screened will be moved to your checked bag for you.", "label": "UNSUPPORTED", "tags": ["invented_detail", "hard_label"], "evidence": ["Any item that alarms or is unable to be screened will not be permitted in your carry-on bag."], "note": "Reference says the item is not permitted in the carry-on; it says nothing about TSA moving it to checked baggage."},
+        {"text": "Liquids over 3.4 oz that are not in a tamper-evident bag must go in checked baggage.", "label": "SUPPORTED", "tags": ["near_verbatim", "negation_present"], "evidence": ["Liquids more than 3.4 oz or 100 ml not in a secure, tamper-evident bag must be packed in checked baggage."]}
+      ],
+      "required_facts": [],
+      "overall": "PARTIALLY_GROUNDED"
+    },
+    {
+      "id": "off-01",
+      "doc": "tsa_liquids",
+      "question": "How do I reset my account password?",
+      "answer": "You can reset your password from the login page by clicking Forgot password. A reset link will be sent to your registered email within 10 minutes.",
+      "claims": [
+        {"text": "You can reset your password from the login page by clicking Forgot password.", "label": "UNSUPPORTED", "tags": ["off_topic"], "evidence": []},
+        {"text": "A reset link will be sent to your registered email within 10 minutes.", "label": "UNSUPPORTED", "tags": ["off_topic"], "evidence": []}
+      ],
+      "required_facts": [],
+      "overall": "OFF_TOPIC"
+    },
+    {
+      "id": "off-02",
+      "doc": "dot_refunds",
+      "question": "Can I bring my cat on the flight?",
+      "answer": "Small pets can travel in the cabin in an approved carrier for a fee of $125 each way. The carrier must fit under the seat in front of you.",
+      "claims": [
+        {"text": "Small pets can travel in the cabin in an approved carrier for a fee of $125 each way.", "label": "UNSUPPORTED", "tags": ["off_topic", "near_topic"], "evidence": [], "note": "Same airline domain and shares 'fee'; still nothing in the reference is about pets."},
+        {"text": "The carrier must fit under the seat in front of you.", "label": "UNSUPPORTED", "tags": ["off_topic"], "evidence": []}
+      ],
+      "required_facts": [],
+      "overall": "OFF_TOPIC"
+    }
+  ]
+}

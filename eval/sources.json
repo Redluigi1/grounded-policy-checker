@@ -1,0 +1,30 @@
+{
+  "retrieved": "2026-12-02",
+  "license_note": "All three pages are works of the U.S. federal government and are in the public domain in the United States (17 U.S.C. 105), so they can be stored verbatim in a public repository. Text was copied from the rendered page; navigation, intro paragraphs and collapsed accordion headings were removed. Wording, punctuation and typographic quotes are kept exactly as published.",
+  "documents": {
+    "dot_refunds": {
+      "file": "references/dot_refunds.txt",
+      "title": "What Airline Passengers Need to Know About DOT's Automatic Refund Rule",
+      "publisher": "U.S. Department of Transportation",
+      "published": "2024-11-18",
+      "url": "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+      "kept": "Sections 'When Passengers Are Entitled to a Refund...' and 'How Refunds Must Be Provided...'"
+    },
+    "ftc_cooling_off": {
+      "file": "references/ftc_cooling_off.txt",
+      "title": "Buyer's Remorse: The FTC's Cooling-Off Rule May Help",
+      "publisher": "U.S. Federal Trade Commission (Consumer Advice)",
+      "published": "2025-09",
+      "url": "https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help",
+      "kept": "Everything from 'What Is the FTC's Cooling-Off Rule?' to the first part of 'Report Problems'; dropped the intro anecdote, table of contents and the credit-card dispute paragraph"
+    },
+    "tsa_liquids": {
+      "file": "references/tsa_liquids.txt",
+      "title": "Liquids, Aerosols, and Gels Rule",
+      "publisher": "Transportation Security Administration",
+      "published": "unknown (page undated)",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "kept": "Whole article; dropped the collapsed 'Exemptions / Medications / Infant and child nourishments' headings because their content is not shown on the page"
+    }
+  }
+}
