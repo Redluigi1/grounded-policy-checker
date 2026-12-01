@@ -41,6 +41,17 @@ python cli.py --reference eval/references/dot_refunds.txt --answer "Refunds for 
 
 The JSON verdicts are `SUPPORTED` when the evidence supports the whole claim, `CONTRADICTED` when the evidence conflicts with it, and `UNSUPPORTED` when neither scored strongly enough. The evidence excerpts come verbatim from the supplied policy.
 
+## Web demo
+
+Run the same semantic checker in a browser with Streamlit.
+
+```sh
+python -m pip install -r requirements.txt streamlit
+python -m streamlit run streamlit_app.py
+```
+
+For Streamlit Community Cloud, use this repository, branch `main`, and entry point `streamlit_app.py`. The web app uses the same DeBERTa model and evidence as the CLI.
+
 ## How it works
 
 1. Split the answer on sentence and bullet boundaries and skip common standalone greetings or apologies.
