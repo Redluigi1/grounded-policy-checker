@@ -1,0 +1,40 @@
+name: Docker demo
+
+on:
+  push:
+    paths:
+      - '.dockerignore'
+      - '.github/workflows/docker-demo.yml'
+      - 'Dockerfile'
+      - 'compose.yaml'
+      - '*.py'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: docker compose run --rm --build -T checker
+      - name: Check cached-model verdicts
+        run: |
+          docker compose run --rm -T -e HF_HUB_OFFLINE=1 checker > "$RUNNER_TEMP/checker-demo.json"
+          python3 - "$RUNNER_TEMP/checker-demo.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as output:
+              cases = json.load(output)
+          assert [r["verdict"] for r in cases["supported"]] == ["SUPPORTED"]
+          assert [r["verdict"] for r in cases["unsupported"]] == ["UNSUPPORTED"]
+          assert [r["verdict"] for r in cases["mixed"]] == ["SUPPORTED", "UNSUPPORTED"]
+          PY

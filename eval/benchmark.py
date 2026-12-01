@@ -1,9 +1,11 @@
 """Benchmark the normal answer entry point on the hand-labelled set."""
 import argparse
 import json
+import math
 from collections import Counter, defaultdict, deque
 from dataclasses import asdict
 from pathlib import Path
+from statistics import median
 from time import perf_counter
 
 from checker import DEFAULT_TOP_K, Policy, check
@@ -41,12 +43,20 @@ def main():
     confusion = defaultdict(Counter)
     tags = defaultdict(Counter)
     rows = []
+    check_options = {
+        "verifier": verifier,
+        "top_k": args.top_k,
+        "support_threshold": threshold,
+        "contradiction_threshold": args.contradiction_threshold,
+    }
+    first = data["cases"][0]
+    check(refs[first["doc"]], first["answer"], **check_options)
+    answer_latencies_ms = {}
     started = perf_counter()
     for case in data["cases"]:
-        predictions = check(
-            refs[case["doc"]], case["answer"], verifier=verifier, top_k=args.top_k,
-            support_threshold=threshold, contradiction_threshold=args.contradiction_threshold,
-        )
+        answer_started = perf_counter()
+        predictions = check(refs[case["doc"]], case["answer"], **check_options)
+        answer_latencies_ms[case["id"]] = (perf_counter() - answer_started) * 1000
         by_claim = defaultdict(deque)
         for prediction in predictions:
             by_claim[prediction.claim].append(prediction)
@@ -103,23 +113,29 @@ def main():
         relevant = sum(confusion[label].values())
         returned = sum(row[label] for row in confusion.values())
         f1_scores.append(2 * confusion[label][label] / (relevant + returned) if relevant + returned else 0.0)
+    latencies = sorted(answer_latencies_ms.values())
     report = {
         "model": args.model,
         "top_k": args.top_k,
         "support_threshold": threshold if verifier else None,
-        "contradiction_threshold": args.contradiction_threshold if args.model == "nli" else None,
+        "contradiction_threshold": args.contradiction_threshold if verifier and args.model != "hhem" else None,
         "counts": dict(counts),
         "accuracy": counts["correct"] / counts["claims"],
         "macro_f1": sum(f1_scores) / len(f1_scores),
         "model_startup_seconds": round(startup_seconds, 3),
         "evaluation_seconds": round(inference_seconds, 3),
+        "answer_latency_ms": {
+            "samples": len(latencies),
+            "p50": round(median(latencies), 3),
+            "p95": round(latencies[math.ceil(0.95 * len(latencies)) - 1], 3),
+        },
         "confusion": {label: dict(confusion[label]) for label in LABELS},
         "by_tag": {tag: dict(totals) for tag, totals in tags.items()},
     }
     print(json.dumps({k: v for k, v in report.items() if k != "by_tag"}, indent=2))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps({**report, "claims": rows}, indent=2) + "\n", encoding="utf-8")
+        args.output.write_text(json.dumps({**report, "case_latency_ms": answer_latencies_ms, "claims": rows}, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
